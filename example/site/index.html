@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Fettle, three ways</title><style>
+@font-face{font-family:"Archivo Black";src:url("shared/fonts/archivo-black-latin-400-normal.woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Zilla Slab";src:url("shared/fonts/zilla-slab-latin-700-normal.woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("shared/fonts/bricolage-grotesque-latin-800-normal.woff2");font-weight:800;font-display:swap}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#111417;font:400 19px/1.4 system-ui,sans-serif}
+h1{margin:0;padding:18px 28px;font-size:20px;font-weight:500;color:#fff}h2,p{margin:0}
+main{flex:1;display:flex}section{flex:1 1 0;min-width:0;display:flex;flex-direction:column;transition:flex-grow .8s cubic-bezier(.2,.8,.2,1)}
+section:is(:hover,:focus-within){flex-grow:1.45}
+.view{flex:1;min-height:300px;position:relative;overflow:hidden}.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+section>div{min-height:270px;padding:26px 28px 24px;display:flex;flex-direction:column;gap:12px}section p{max-width:24em}
+nav{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 24px}nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:500;text-underline-offset:.3em}nav a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:-3px}.view:focus-visible{outline-color:#fff;box-shadow:inset 0 0 0 6px #000}
+.v0>div{background:#d6dde0;color:#14201f}.v0 h2{font:400 54px/1 "Archivo Black",sans-serif}
+.v1>div{background:#f4b514;color:#1b2452}.v1 h2{font:700 60px/1 "Zilla Slab",serif}
+.v2>div{background:#4b1238;color:#ffe3ea}.v2 h2{font:800 56px/1 "Bricolage Grotesque",sans-serif}
+@media(max-width:800px){main{flex-direction:column}section,section:is(:hover,:focus-within){flex:none}.view{flex:none;height:44dvh}section>div{min-height:0}}
+@media(prefers-reduced-motion:reduce){section{transition:none}}
+</style></head><body><h1>Fettle, three ways</h1><main>
+<section class="v0"><a class="view" href="true/index.html" aria-label="Open True"><img src="shared/true.jpg" alt=""></a><div><h2>True</h2><p>The shop is a wheel. Every owner left wondering is a loose spoke, and telling them pulls it straight.</p><nav aria-label="True"><a href="true/index.html">See the site</a><a href="true/index.html#desk">Open the desk</a></nav></div></section>
+<section class="v1"><a class="view" href="tagline/index.html" aria-label="Open Tag Line"><img src="shared/tagline.jpg" alt=""></a><div><h2>Tag Line</h2><p>The shop is a line of repair tags. Every unanswered one weighs it down, and telling the owner lifts it.</p><nav aria-label="Tag Line"><a href="tagline/index.html">See the site</a><a href="tagline/index.html#desk">Open the desk</a></nav></div></section>
+<section class="v2"><a class="view" href="ridehome/index.html" aria-label="Open Ride Home"><img src="shared/ridehome.jpg" alt=""></a><div><h2>Ride Home</h2><p>Every repair is a ride over a hill. Bikes wait at the top until you say the word, then roll home.</p><nav aria-label="Ride Home"><a href="ridehome/index.html">See the site</a><a href="ridehome/index.html#desk">Open the desk</a></nav></div></section>
+</main></body></html>

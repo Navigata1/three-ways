@@ -1,0 +1,32 @@
+{
+  "title": "Fettle, three ways",
+  "versions": [
+    {
+      "name": "True",
+      "idea": "The shop is a wheel. Every owner left wondering is a loose spoke, and telling them pulls it straight.",
+      "picture": "shared/true.jpg",
+      "background": "#d6dde0",
+      "ink": "#14201f",
+      "font": { "family": "Archivo Black", "file": "shared/fonts/archivo-black-latin-400-normal.woff2", "size": "54px" },
+      "links": [{ "label": "See the site", "href": "true/index.html" }, { "label": "Open the desk", "href": "true/index.html#desk" }]
+    },
+    {
+      "name": "Tag Line",
+      "idea": "The shop is a line of repair tags. Every unanswered one weighs it down, and telling the owner lifts it.",
+      "picture": "shared/tagline.jpg",
+      "background": "#f4b514",
+      "ink": "#1b2452",
+      "font": { "family": "Zilla Slab", "file": "shared/fonts/zilla-slab-latin-700-normal.woff2", "weight": 700, "size": "60px", "fallback": "serif" },
+      "links": [{ "label": "See the site", "href": "tagline/index.html" }, { "label": "Open the desk", "href": "tagline/index.html#desk" }]
+    },
+    {
+      "name": "Ride Home",
+      "idea": "Every repair is a ride over a hill. Bikes wait at the top until you say the word, then roll home.",
+      "picture": "shared/ridehome.jpg",
+      "background": "#4b1238",
+      "ink": "#ffe3ea",
+      "font": { "family": "Bricolage Grotesque", "file": "shared/fonts/bricolage-grotesque-latin-800-normal.woff2", "weight": 800, "size": "56px" },
+      "links": [{ "label": "See the site", "href": "ridehome/index.html" }, { "label": "Open the desk", "href": "ridehome/index.html#desk" }]
+    }
+  ]
+}

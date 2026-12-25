@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fettle: True</title>
+<style>
+@font-face{font-family:Archivo Black;src:url(../shared/fonts/archivo-black-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Barlow;src:url(../shared/fonts/barlow-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(../shared/fonts/barlow-latin-600-normal.woff2);font-weight:600;font-display:swap}
+:root{--ink:#14201f;--bg:#d6dde0;--hot:#d92b12;--go:#0b5c4a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.45 Barlow,sans-serif}
+h1,h2,p,ul{margin:0;padding:0}h1,h2{font-family:Archivo Black,sans-serif;font-weight:400;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(42px,5.6vw,96px);line-height:.94}h2{font-size:clamp(34px,4vw,64px);line-height:1}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+header{position:relative;display:flex;gap:28px;align-items:center;padding:14px clamp(20px,5vw,80px);font-weight:600}header a{color:inherit;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}header a:first-child{font:400 26px Archivo Black;margin-right:auto}header a:hover{text-decoration:underline;text-underline-offset:.3em}
+main{position:relative;padding-inline:clamp(20px,5vw,80px)}section{min-height:100svh;width:min(43vw,680px);display:flex;flex-direction:column;justify-content:center;gap:26px;padding-block:60px}section:first-child{min-height:calc(100svh - 72px)}
+.go,button{font:600 19px/1.2 Barlow,sans-serif;cursor:pointer}.go{align-self:start;display:inline-flex;align-items:center;min-height:54px;padding:0 26px;background:var(--ink);color:#fff;text-decoration:none}.go:hover{background:var(--go)}
+ul{list-style:none}.owners li{border-top:2px solid var(--ink)}.owners li:last-child{border-bottom:2px solid var(--ink)}
+.owners button{width:100%;min-height:52px;display:grid;grid-template-columns:5.2em 1fr auto;gap:14px;align-items:center;padding:0;border:0;background:none;color:inherit;text-align:left}.owners b{font:400 21px Archivo Black}.owners span{font-weight:400}
+.owners i{font-style:normal;color:var(--hot);transition:color .3s}.owners button:not([aria-disabled=true]):hover i{text-decoration:underline;text-underline-offset:.25em}.owners [aria-disabled=true]{cursor:default}.owners [aria-disabled=true] i{color:var(--go)}
+.foot{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;font-size:17px}.foot button{min-height:44px;padding:0;border:0;background:none;color:inherit;font-size:17px;text-decoration:underline;text-underline-offset:.25em}.foot [aria-disabled=true]{opacity:.62;text-decoration:none;cursor:default}
+dl{margin:0;display:grid;gap:18px}dt{font:400 24px/1.15 Archivo Black}dd{margin:2px 0 0}
+footer{position:relative;padding:20px clamp(20px,5vw,80px) 30px;font-size:17px}footer a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
+:focus-visible{outline:3px solid var(--go);outline-offset:4px}
+@media(max-width:900px) and (orientation:portrait){html{scroll-padding-top:40svh}canvas{position:sticky;top:0;height:38svh;z-index:2;display:block;background:var(--bg)}header a:not(:first-child){display:none}section,section:first-child{width:100%;min-height:0;padding-block:34px 60px;justify-content:start}.owners button{grid-template-columns:4em 1fr auto;gap:10px}}
+@media(max-height:500px){h1{font-size:44px}h2{font-size:32px}section{gap:14px;padding-block:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><a href="index.html">Fettle</a><a href="#desk">The desk</a><a href="#does">What it does</a></header>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+<section><h1>Loose ends make a shop wobble.</h1><p>Every owner who has to ask “is my bike ready?” is a spoke gone slack. Fettle tells them first, and the shop runs true.</p><a class="go" href="#desk">Straighten it out</a></section>
+<section id="desk"><h2 id="count" role="status" tabindex="-1"></h2><ul class="owners" id="owners"></ul><div class="foot"><button data-undo>Undo</button><button data-reset>Start over</button><span>Sample shop, kept in this browser. Nothing is sent.</span></div></section>
+<section id="does"><h2>One ticket holds the whole repair.</h2><dl><div><dt>In at the counter</dt><dd>Check the bike in and it gets a ticket.</dd></div><div><dt>Quoted by text</dt><dd>The owner replies to approve it.</dd></div><div><dt>Parts on the ticket</dt><dd>What is on order stays where you can see it.</dd></div><div><dt>Ready means told</dt><dd>The owner gets a text, and every message stays on the ticket.</dd></div></dl><p>Fettle is invite-only while the first shops try it.</p></section>
+</main>
+<footer><a href="../index.html">All three versions</a></footer>
+<script type="module">
+import { clamp, createStore, inOut, mix, settle, still, waiting, wireFoot, wondering } from "../shared/desk.js"
+const c = document.getElementById("c"), x = c.getContext("2d"), list = document.getElementById("owners"), count = document.getElementById("count")
+const N = 24, TAU = Math.PI * 2, HOT = "#d92b12", INK = "#14201f"
+// slack: 1 is loose, 0 is tight. Each moves on its own clock and can be turned round at any point.
+let slack = {}, store, W = 0, H = 0, spin = 0, speed = .28, t0 = performance.now(), last = t0, raf = 0, skip = still || scrollY > 40, pluck = {}
+const foot = wireFoot(document, () => store)
+store = createStore((s, how) => {
+  count.textContent = wondering(s)
+  if (!list.children.length) list.innerHTML = s.jobs.map((j) => `<li><button data-id="${j.id}"><b>${j.owner}</b><span></span><i></i></button></li>`).join("")
+  for (const j of s.jobs) {
+    const b = list.querySelector(`[data-id=${j.id}]`); b.setAttribute("aria-disabled", String(j.told)); b.children[1].textContent = j.told ? j.news : j.bike; b.children[2].textContent = j.told ? "Told" : "Tell"
+    const now = performance.now(), old = slack[j.id], to = j.told ? 0 : 1
+    if (!old || still) slack[j.id] = { from: to, to, at: 0 }; else if (old.to !== to) { slack[j.id] = { from: value(old, now), to, at: now }; pluck[j.id] = now }
+  }
+  if (how.type === "tell") speed = waiting(s).length ? 1.5 : 7
+  foot(s); wake()
+})
+foot(store.state)
+list.onclick = (e) => { const b = e.target.closest("button"); if (b) store.act({ type: "tell", id: b.dataset.id }) }
+function value(s, now) { return mix(s.from, s.to, inOut((now - s.at) / 700)) }
+function size() { const r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio); W = r.width; H = r.height; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); wake() }
+function draw(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now
+  const tall = c.clientHeight < innerHeight * .9, loose = store.state.jobs.map((j) => value(slack[j.id], now)), p = skip ? 1 : settle((now - t0) / 1900), page = tall ? 0 : clamp((scrollY + H * .8 - document.getElementById("does").offsetTop) / (H * .7))
+  speed += ((loose.some((v) => v > .01) ? .28 : .7) - speed) * dt * .8; if (!still) spin += speed * dt
+  const R = tall ? H * .86 : Math.min((H - 90) * .46, W * .212) * (1 + .5 * inOut(page)), X = tall ? W / 2 : W * mix(.755, .86, inOut(page)), Y = tall ? H * .02 : H * .53
+  const roll = (1 - p) * (W * .75 + R), cx = X + roll, turn = spin + roll / R // it rolls in without slipping
+  x.clearRect(0, 0, W, H)
+  const bend = (a) => { let d = 0; loose.forEach((v, i) => { let q = (a - turn - i * TAU / 8) % TAU; if (q > Math.PI) q -= TAU; if (q < -Math.PI) q += TAU; d += v * (i % 2 ? -1 : 1) * Math.exp(-q * q * 14) }); return R * (1 + d * .06) }
+  const ring = (k, w, color) => { x.beginPath(); for (let i = 0; i <= 180; i++) { const a = i / 180 * TAU, r = bend(a) * k; x.lineTo(cx + Math.cos(a) * r, Y + Math.sin(a) * r) } x.closePath(); x.lineWidth = w; x.strokeStyle = color; x.stroke() }
+  // The stand's gauge: two pads that stay put. The rim should pass between them and touch neither.
+  if (!tall) { x.fillStyle = INK; const k = R * .035; for (const s of [-1, 1]) { x.save(); x.globalAlpha = p; x.translate(X, Y); x.rotate(Math.PI); x.fillStyle = "#0b5c4a"; x.fillRect(R + s * R * .098 - k / 2, -R * .1, k, R * .2); x.restore() } }
+  for (let i = 0; i < N; i++) {
+    const job = i % 3 ? null : store.state.jobs[i / 3], v = job ? loose[i / 3] : 0, a = turn + i / N * TAU, side = i % 2 ? 1 : -1, ha = a + side * .9, hr = R * .09, r = bend(a) * .93
+    const x0 = cx + Math.cos(ha) * hr, y0 = Y + Math.sin(ha) * hr, x1 = cx + Math.cos(a) * r, y1 = Y + Math.sin(a) * r, since = job && pluck[job.id] ? (now - pluck[job.id]) / 1000 : 9
+    const sag = v * R * .16 + (since < 1.4 && !still ? Math.sin(since * 70) * Math.exp(-since * 4.5) * R * .05 : 0)
+    x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo((x0 + x1) / 2 - Math.sin(a) * sag * 2, (y0 + y1) / 2 + Math.cos(a) * sag * 2, x1, y1); x.lineWidth = Math.max(2, R * (job ? .011 : .006)); x.strokeStyle = v > .5 ? HOT : job ? "#0b5c4a" : "#75868a"; x.stroke()
+  }
+  ring(.95, R * .035, "#93a3a7"); ring(1, R * .075, INK); ring(1.026, R * .012, "#3a4746")
+  x.beginPath(); x.arc(cx, Y, R * .1, 0, TAU); x.fillStyle = INK; x.fill(); x.beginPath(); x.arc(cx, Y, R * .045, 0, TAU); x.fillStyle = "#d6dde0"; x.fill()
+}
+function frame(now) { raf = 0; draw(now); if (!still && !document.hidden) raf = requestAnimationFrame(frame) }
+function wake() { if (!raf && W) { last = performance.now(); raf = requestAnimationFrame(frame) } }
+const hurry = () => { if (!skip && performance.now() - t0 < 1900) t0 -= 1900 }
+for (const e of ["wheel", "pointerdown", "keydown"]) addEventListener(e, hurry, { passive: true, once: true })
+addEventListener("scroll", wake, { passive: true }); addEventListener("resize", size); document.addEventListener("visibilitychange", wake); size()
+</script></body></html>
