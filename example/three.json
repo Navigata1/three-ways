@@ -2,31 +2,34 @@
   "title": "Fettle, three ways",
   "versions": [
     {
+      "name": "Loose Ends",
+      "idea": "The shop is a piece of embroidery. Every owner left wondering is a loose thread, and telling them pulls it tight.",
+      "picture": "shared/looseends.jpg",
+      "film": "shared/looseends.mp4",
+      "background": "#a32c14",
+      "ink": "#fff3dc",
+      "font": { "family": "Leckerli One", "file": "shared/fonts/leckerli-one-latin-400-normal.woff2", "size": "clamp(40px, 4.6vw, 84px)", "fallback": "cursive" },
+      "links": [{ "label": "See the site", "href": "looseends/index.html" }, { "label": "Open the desk", "href": "looseends/index.html#desk" }]
+    },
+    {
+      "name": "Paper Trail",
+      "idea": "The repair ticket is the message. Tell an owner and theirs folds into a plane, flies off and draws in the sky.",
+      "picture": "shared/papertrail.jpg",
+      "film": "shared/papertrail.mp4",
+      "background": "#7cc4ea",
+      "ink": "#1a2b72",
+      "font": { "family": "Besley", "file": "shared/fonts/besley-latin-wght-normal.woff2", "weight": 800, "size": "clamp(36px, 4vw, 74px)", "fallback": "serif" },
+      "links": [{ "label": "See the site", "href": "papertrail/index.html" }, { "label": "Open the desk", "href": "papertrail/index.html#desk" }]
+    },
+    {
       "name": "True",
-      "idea": "The shop is a wheel. Every owner left wondering is a loose spoke, and telling them pulls it straight.",
+      "idea": "The shop is a bicycle wheel. Every owner left wondering is a loose spoke that bends it, and telling them pulls it straight.",
       "picture": "shared/true.jpg",
-      "background": "#d6dde0",
-      "ink": "#14201f",
-      "font": { "family": "Archivo Black", "file": "shared/fonts/archivo-black-latin-400-normal.woff2", "size": "54px" },
+      "film": "shared/true.mp4",
+      "background": "#d9dbd4",
+      "ink": "#12181a",
+      "font": { "family": "Mona Sans", "file": "shared/fonts/mona-sans-latin-standard-normal.woff2", "weight": 850, "stretch": "125%", "size": "clamp(38px, 4.3vw, 80px)" },
       "links": [{ "label": "See the site", "href": "true/index.html" }, { "label": "Open the desk", "href": "true/index.html#desk" }]
-    },
-    {
-      "name": "Tag Line",
-      "idea": "The shop is a line of repair tags. Every unanswered one weighs it down, and telling the owner lifts it.",
-      "picture": "shared/tagline.jpg",
-      "background": "#f4b514",
-      "ink": "#1b2452",
-      "font": { "family": "Zilla Slab", "file": "shared/fonts/zilla-slab-latin-700-normal.woff2", "weight": 700, "size": "60px", "fallback": "serif" },
-      "links": [{ "label": "See the site", "href": "tagline/index.html" }, { "label": "Open the desk", "href": "tagline/index.html#desk" }]
-    },
-    {
-      "name": "Ride Home",
-      "idea": "Every repair is a ride over a hill. Bikes wait at the top until you say the word, then roll home.",
-      "picture": "shared/ridehome.jpg",
-      "background": "#4b1238",
-      "ink": "#ffe3ea",
-      "font": { "family": "Bricolage Grotesque", "file": "shared/fonts/bricolage-grotesque-latin-800-normal.woff2", "weight": 800, "size": "56px" },
-      "links": [{ "label": "See the site", "href": "ridehome/index.html" }, { "label": "Open the desk", "href": "ridehome/index.html#desk" }]
     }
   ]
 }

@@ -53,3 +53,6 @@ Score each version 0 to 4, then the set. Hide which model made which until the s
 3. Do the payoff in each version by hand. Do not explain it first.
 4. Narrow the window live. It is the quickest honest test of quality.
 5. Show the score, the log and at least one thing that went wrong.
+
+`scripts/film.mjs` records a clean clip of any version for the edit, at any size, without the
+mouse pointer or a dropped frame.

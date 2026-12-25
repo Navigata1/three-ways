@@ -55,6 +55,11 @@ Look for these yourself first.
   control in every state of the picture, not only the first.
 - **A payoff that leaves.** The thing the visitor changed moves out of view and the picture is
   simply emptier. Follow it, or show where it went.
+- **A picture that contradicts the state.** A dial reads "good" while something is still open.
+  Step through every state and compare what the picture says with what the numbers say.
+- **Links that hide the payoff.** "Open the desk" scrolls the buttons to the top edge and the
+  picture they change out of sight. Follow every such link, at every size, and stop where both
+  are in view.
 - **Fixed positions in a longer page.** Movement tied to window heights drifts when a section
   grows on a small screen. Tie it to the section's real position.
 - **Buttons that move.** A label changes length and the button shifts under the finger. Lay

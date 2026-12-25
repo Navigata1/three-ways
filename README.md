@@ -4,7 +4,13 @@ Point it at a site or product. Get three genuinely different, working versions a
 connector page that links to all three. It asks the model for the best work it can do and
 counts an ordinary website as a miss, so it doubles as a benchmark.
 
-![The connector page from the example: a wobbling wheel, a line of repair tags, and a ride over a hill](example/connector-page.jpg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="example/connector-page.jpg">
+  <img src="example/three-versions.webp" alt="Three versions of one bike-shop product, playing side by side: a rider sews itself together from loose threads, paper tickets fold into planes and draw a bicycle in the sky, and name tags flip on a bent wheel until it runs true">
+</picture>
+
+One invented product, three answers, all plain HTML, CSS and JavaScript. No stock pictures, no
+templates: every stitch, fold and spoke is drawn by the code. [See how to run it](#see-the-example).
 
 ## Install in Claude Code
 
@@ -38,14 +44,24 @@ the run log and the scorecard.
 
 ## See the example
 
-An invented bike-shop product, done three ways. From this folder:
+Fettle is an invented product: it tells the owners of bikes in repair what is happening before
+they have to ask. From this folder:
 
 ```bash
 npx http-server example/site -p 4173
 ```
 
 Then open http://localhost:4173. In each version, press the owners' names until nobody is left
-wondering.
+wondering, then scroll.
+
+![The connector page: three panels named Loose Ends, Paper Trail and True](example/connector-page.jpg)
+
+- **Loose Ends** is embroidery. An owner left wondering is a loose thread; telling them sews that
+  part of the picture.
+- **Paper Trail** is folded paper. The page itself arrives as a plane, and every ticket you send
+  folds up, flies off and draws in the sky.
+- **True** is a steel wheel. Loose spokes bend the rim and the headline with it; telling the owners
+  pulls both straight. Turn the sound on.
 
 ## What is inside
 
@@ -54,6 +70,7 @@ wondering.
 | [`SKILL.md`](SKILL.md) | the whole process, from brief to delivery |
 | [`references/`](references) | finding three ideas, building, critique, model showcase |
 | `scripts/chooser.mjs` | turns `three.json` into the connector page |
+| `scripts/film.mjs` | records a version as an MP4 or a picture, frame by frame (needs Playwright and ffmpeg) |
 | `scripts/check.mjs` | films each opening, tries four window sizes, lists measurable problems (needs Playwright) |
 | [`example/`](example) | the invented product, its brief and its three versions |
 
@@ -63,5 +80,5 @@ wondering.
 node --test tests/chooser.test.mjs example/site/shared/desk.test.mjs
 ```
 
-The fonts in the example are under the SIL Open Font License; see
-`example/site/shared/fonts/LICENSES.txt`.
+The example uses three.js (MIT) and six fonts (SIL Open Font License); see
+`example/site/shared/LICENSES.txt`.

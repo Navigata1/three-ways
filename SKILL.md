@@ -14,7 +14,7 @@ when_to_use: >-
 argument-hint: "[site folder, repo or URL] [site | workspace | both] [local | staging]"
 effort: max
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Three Ways
@@ -144,12 +144,15 @@ Every version has:
 
 ## 5. Build the connector page
 
-One page, three equal panels: a real picture of each version, its name in its own typeface,
-its one-sentence idea, and links to its site and workspace. Nothing on it ranks the three.
+One page, three equal panels: a real picture of each version, a few silent seconds of its payoff
+that play when someone points at it, its name in its own typeface, its one-sentence idea, and
+links to its site and workspace. Nothing on it ranks the three.
 
 `node scripts/chooser.mjs three.json <outdir>` makes a static one; `example/three.json` shows
-the format. In a framework project, build the same page as a route. Take the pictures from
-the finished versions, and link back to this page from each version's footer.
+the format. `node scripts/film.mjs <address> <file.mp4|file.jpg>` records the films and pictures
+from the finished versions, smooth even on a slow machine. In a framework project, build the same
+page as a route. Link back to it from each version's footer, and put
+`@view-transition{navigation:auto}` in each version's CSS, so that its panel opens into the page.
 
 ## 6. Critique it, raise it, have it checked
 

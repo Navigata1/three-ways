@@ -9,11 +9,15 @@ test("the example page is what the script makes from the example file", () => {
   assert.equal(readFileSync(new URL("example/site/index.html", root), "utf8"), render(three()))
 })
 test("every picture, font and page the example names exists", () => {
-  for (const v of three().versions) for (const p of [v.picture, v.font.file, ...v.links.map((l) => l.href.split("#")[0])]) assert.ok(existsSync(new URL(`example/site/${p}`, root)), p)
+  for (const v of three().versions) for (const p of [v.picture, v.film, v.font.file, ...v.links.map((l) => l.href.split("#")[0])]) assert.ok(existsSync(new URL(`example/site/${p}`, root)), p)
 })
 test("text is escaped and CSS cannot be broken out of", () => {
-  const t = three(); t.versions[0].idea = '<script>alert("x")</script>'; assert.ok(!render(t).includes("<script>"))
+  const scripts = (t) => render(t).match(/<script/g).length, t = three(), own = scripts(t); t.versions[0].idea = '<script>alert("x")</script>'; assert.equal(scripts(t), own)
   const u = three(); u.versions[0].font.family = 'x"}body{display:none'; assert.throws(() => render(u), /not allowed/)
+})
+test("a film is optional, and its address is escaped", () => {
+  const t = three(); assert.equal(render(t).match(/<video /g).length, 3); t.versions[0].film = '"><script>'; assert.ok(!render(t).includes('"><script>'))
+  for (const v of t.versions) delete v.film; assert.ok(!render(t).includes("<video "))
 })
 test("two versions, faint text and missing links are refused", () => {
   const t = three(); t.versions.pop(); assert.throws(() => render(t), /exactly three/)

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#6fbde6">
+<title>Fettle: the ticket gets there first</title>
+<link rel="preload" href="../shared/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../shared/fonts/covered-by-your-grace-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Besley;src:url(../shared/fonts/besley-latin-wght-normal.woff2);font-weight:400 900;font-display:block}
+@font-face{font-family:Grace;src:url(../shared/fonts/covered-by-your-grace-latin-400-normal.woff2);font-display:block}
+@font-face{font-family:Sometype;src:url(../shared/fonts/sometype-mono-latin-400-normal.woff2)}
+@font-face{font-family:Sometype;src:url(../shared/fonts/sometype-mono-latin-600-normal.woff2);font-weight:600}
+:root{--sky:#6fbde6;--ink:#1a2b72;--dusk:#ffb38f;--side:clamp(18px,4.4vw,72px)}
+*{box-sizing:border-box}html{background:var(--sky);-webkit-text-size-adjust:100%}
+body{margin:0;position:relative;overflow-x:hidden;font:450 20px/1.42 Besley,Georgia,serif;color:var(--ink)}
+#over{position:absolute;inset:0;overflow:hidden;overflow:clip;z-index:6;pointer-events:none}#sky{position:absolute;left:0;top:0;width:100%}
+#cover{position:fixed;inset:0;z-index:5;background:#111417;display:none}:is(.arrive,.leave) #cover{display:block}:is(.arrive,.leave) body{overflow:hidden}
+h1,h2,h3,p,ul{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--ink);outline-offset:5px;border-radius:2px}
+.skip{position:absolute;left:12px;top:-80px;z-index:9;background:#fff;padding:12px 18px}.skip:focus{top:8px}
+header{display:flex;align-items:center;gap:4px 30px;height:60px;padding:0 var(--side)}
+header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:18px}header a:hover{text-decoration:underline}.brand{font-weight:850;font-size:31px!important;letter-spacing:-.02em;margin-right:auto}
+/* The page is one sheet of paper. These are the creases it was folded along. */
+.front{position:relative;min-height:max(100svh,690px);background:conic-gradient(from 90deg at 50% 0,#ffffff12 0 22.5deg,#0a3a8a0d 0 45deg,#ffffff17 0 67.5deg,#0a3a8a12 0 90deg,#ffffff1c 0 112.5deg,#0a3a8a0f 0 135deg,#ffffff12 0 157.5deg,#0a3a8a0a 0 180deg,#0000 0);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.62fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto}
+header{grid-area:1/1/2/4}h1{grid-area:2/1/3/4;font-weight:850;font-size:clamp(44px,min(6.35vw,11vh),124px);line-height:.98;letter-spacing:-.022em;text-align:center;padding:clamp(8px,1.6vh,22px) var(--side) 0;position:relative;z-index:1}
+#trail{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.air{grid-area:3/1/4/4;min-height:250px;margin-top:10px}.say{grid-area:3/1;align-self:center;padding-left:var(--side);max-width:23.5em;position:relative;z-index:1}
+.hint{grid-area:3/3;align-self:center;justify-self:end;margin:0 var(--side) 0 0;font:400 33px/1.02 Grace,cursive;max-width:9.6em;position:relative;z-index:1}
+.wall{grid-area:4/1/5/4;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(10px,1.2vw,20px);padding:0 var(--side);position:relative;z-index:1}
+#desk{scroll-margin-top:calc(100svh - 278px)}#desk:focus{outline:0}/* links to the tickets stop where the sky above them is in view too */
+.wall::before{content:"";position:absolute;left:calc(var(--side) - 14px);right:calc(var(--side) - 14px);top:-6px;height:14px;border-radius:7px;background:var(--ink);z-index:2}.gl .wall::before{visibility:hidden}
+.wall button{display:flex;flex-direction:column;width:100%;aspect-ratio:1/1.45;padding:clamp(34px,3.2vw,46px) 12px 10px;background:#ffeeb0;color:#3a3585;box-shadow:0 2px 5px #0a3a8a40;font:400 clamp(12.4px,1.07vw,18.5px)/1.3 Sometype,monospace;overflow:hidden}
+.wall b{font:400 clamp(29px,2.6vw,48px)/.9 Grace,cursive;margin-bottom:clamp(5px,.6vw,9px)}.wall [aria-disabled=true]{cursor:default}
+html:not(.gl) .wall [aria-disabled=false]{background:#fffaf0;color:var(--ink);border-top:26px solid var(--tint,#ff6b4a);padding-top:18px}
+.gl .wall .away{color:#0000}
+.foot{grid-area:5/1/6/4;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;min-height:62px;padding:6px var(--side)}.foot output{font-size:25px}.foot output b{font-weight:800}.foot output span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}.foot small{font-size:17px;margin-left:auto}
+.foot button{min-height:44px;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}.foot button[aria-disabled=true]{opacity:.66;text-decoration:none;cursor:default}
+.how{position:relative;padding-top:clamp(90px,16vh,170px);background:linear-gradient(var(--sky),#a4caf1 34%,#f0c1da 72%,var(--dusk))}
+h2{font-weight:850;font-size:clamp(44px,6.35vw,124px);line-height:.98;letter-spacing:-.022em;text-align:center;padding:0 var(--side);text-wrap:balance}
+.stage{height:520vh}.stage ol{position:sticky;top:0;height:100vh;height:100svh;margin:0;padding:0;overflow:hidden}
+.stage li{position:absolute;top:50%;translate:0 -50%;left:var(--side);width:47vw}.stage li:nth-child(even){left:auto;right:var(--side);width:43vw}
+h3{font-weight:850;font-size:clamp(38px,6vw,108px);line-height:.95;letter-spacing:-.02em;margin-bottom:.28em}.stage p{font-size:clamp(20px,1.75vw,28px);max-width:22em}
+.end{position:relative;min-height:100vh;min-height:100svh;padding:clamp(70px,13vh,130px) var(--side) calc(max(48vh,300px)*.86);background:linear-gradient(var(--dusk),#ff8f74);overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center}
+.end p{font-size:22px;margin-top:26px;max-width:32em;text-wrap:balance}.end nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 30px;margin-top:10px}.end nav a{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.hills,.home{pointer-events:none}.hills{position:absolute;left:0;bottom:0;width:100%;height:max(48svh,300px);overflow:visible}.hills>*{filter:drop-shadow(6px -5px 7px #1a2b7252)}
+.home{position:absolute;right:13vw;bottom:calc(max(48svh,300px)*.45);width:clamp(110px,15vw,230px);aspect-ratio:1.1;filter:drop-shadow(6px 9px 5px #1a2b7259)}.home .lamp{fill:#22357f;transition:fill .5s}.lit .home .lamp{fill:#ffd763}
+/* Small, sideways and calm screens */
+@media(max-width:1100px){#desk{scroll-margin-top:max(100svh - 74vw - 20px,250px)}.front{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto minmax(230px,1fr) auto auto}.air{grid-area:4/1/5/4}.say{grid-area:3/1/4/3;justify-self:center;text-align:center;padding:14px var(--side) 0;max-width:30em}.hint{display:none}.wall{grid-area:5/1/6/4;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}.wall li:nth-child(5)::before{content:"";position:absolute;left:calc(var(--side) - 14px);right:calc(var(--side) - 14px);height:14px;margin-top:-6px;border-radius:7px;background:var(--ink)}.gl .wall li:nth-child(5)::before{visibility:hidden}.foot{grid-area:6/1/7/4}}
+@media(max-width:700px){#desk{scroll-margin-top:max(100svh - 440px,180px)}body{font-size:17.5px}header{gap:0 16px;height:54px}header a{font-size:16.5px}header a{white-space:nowrap}.brand{font-size:27px!important}h1{font-size:clamp(38px,11.7vw,84px);padding-top:4px}h1 br{display:none}.front{grid-template-rows:auto auto auto minmax(170px,1fr) auto auto}.air{min-height:0}.say{line-height:1.32}
+  .wall{gap:6px;row-gap:18px;padding:0 12px}.wall::before,.wall li:nth-child(5)::before{left:3px!important;right:3px!important}.wall button{padding:20px 7px 6px}.wall b{font-size:23px;line-height:.86}.wall span{display:none}
+  .wall [aria-disabled=true]::after{content:"SENT"/"";align-self:center;margin-top:8px;padding:1px 6px;border:2px solid;font:800 14px/1.3 Besley;color:#c93a20;rotate:-7deg}
+  .foot{gap:0 20px;padding-top:4px}.foot output{width:100%;min-height:58px;font-size:21px;line-height:1.25;padding-top:8px}.foot output b{display:block}.foot output span{position:static;clip-path:none;width:auto;height:auto;white-space:normal;font-size:16.5px}.foot small{width:100%;margin:0 0 8px;font-size:15.5px}
+  .stage li,.stage li:nth-child(even){left:var(--side);right:var(--side);width:auto;top:auto;bottom:7svh;translate:none;text-align:center;min-height:25svh}.stage p{margin:auto}.end p{font-size:18.5px}}
+@media(max-height:520px) and (min-width:560px){#desk{scroll-margin-top:calc(100svh - 211px)}.front{min-height:0;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto 1fr auto auto}header{height:46px}h1{grid-area:2/1;font-size:clamp(34px,5vw,46px);text-align:left;padding-right:0;text-wrap:balance}h1 br{display:none}.say{grid-area:3/1;justify-self:start;text-align:left;font-size:16px;line-height:1.35;padding:8px 0 14px var(--side)}.air{grid-area:2/2/4/3;min-height:0;margin:0}.wall{grid-area:4/1/5/4;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;padding:0 var(--side)}.wall button{padding:18px 7px 6px}.wall b{font-size:22px;line-height:.86}.wall span{display:none}.wall li:nth-child(5)::before{display:none}.foot{grid-area:5/1/6/4;min-height:50px}.foot output{font-size:20px;width:auto;min-height:0;padding:0}.foot small{width:auto;margin:0 0 0 auto}}
+@media(max-width:599px){header a:not(.brand,.far){display:none}}
+.plain .stage{height:auto;padding:60px var(--side) 90px}.plain .stage ol{position:static;height:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:50px 30px}.plain .stage li{position:static!important;width:auto!important;translate:none!important;opacity:1!important;min-height:0;text-align:left}.plain .stage canvas{display:block;width:min(100%,250px);margin:0 0 26px;filter:drop-shadow(8px 12px 6px #1a2b7266)}.plain h3{font-size:36px}
+/* The connector page opens into this page, and this page closes into it */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(root),::view-transition-new(root){height:100%;object-fit:cover}}
+</style>
+<script>
+// The first time in a visit, the page arrives as a paper plane. If anything is missing or slow, it is simply there.
+try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("papertrail")&&window.WebGL2RenderingContext&&!location.hash){document.documentElement.classList.add("arrive");setTimeout(function(){if(!window.arriving)document.documentElement.classList.remove("arrive")},3500)}}catch(e){}
+</script>
+</head>
+<body>
+<div id="cover"></div><div id="over" aria-hidden="true"><canvas id="sky"></canvas></div>
+<a class="skip" href="#desk">Skip to the tickets</a>
+<main id="top">
+<section class="front" aria-label="Fettle">
+  <svg id="trail" aria-hidden="true"></svg>
+  <header><a class="brand" href="#top">Fettle</a><a href="#desk">The tickets</a><a href="#how">How it works</a><a class="far" href="../index.html" data-leave>All three versions</a></header>
+  <h1>The ticket gets there<br> before the question does.</h1>
+  <div class="air"></div>
+  <p class="say">Fettle is the repair desk for small bike shops. It tells every owner what is happening with their bike before they have to ask.</p>
+  <p class="hint">Press a ticket. It folds itself up and goes to its owner.</p>
+  <ul class="wall" id="desk" tabindex="-1" aria-label="Repair tickets"></ul>
+  <div class="foot"><output aria-live="polite"><b></b><span></span></output><button type="button" data-undo>Undo</button><button type="button" data-reset>Start over</button><button type="button" data-ride hidden>Ride again</button><small>Sample desk, kept in this browser. Nothing is sent.</small></div>
+</section>
+<section class="how" id="how">
+  <h2>Every step is a fold.</h2>
+  <div class="stage"><ol>
+    <li><h3>Checked in</h3><p>A bike is checked in at the counter and gets a ticket.</p></li>
+    <li><h3>Quoted</h3><p>The quote goes to the owner by text. They approve it by replying.</p></li>
+    <li><h3>Waiting on parts</h3><p>Parts on order stay on the ticket. So does every message.</p></li>
+    <li><h3>Ready</h3><p>The owner gets a text when the bike is ready.</p></li>
+  </ol></div>
+</section>
+<section class="end" id="end">
+  <h2>Nobody had to ask.</h2>
+  <p>Fettle is invite-only while the first shops try it. There is no public price.</p>
+  <nav aria-label="Where next"><a href="#desk">Back to the tickets</a><a href="../index.html" data-leave>See all three versions</a></nav>
+  <svg class="hills" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff7d66" d="M0 150C210 40 380 60 610 140S1050 210 1440 60V420H0Z"/><path fill="#e8587f" d="M0 250C260 190 420 250 700 225S1160 110 1440 170V420H0Z"/><path fill="#3a4fa8" d="M0 300C240 330 520 230 820 285S1240 330 1440 250V420H0Z"/><path fill="#1a2b72" d="M0 385C300 330 640 400 900 370S1300 330 1440 365V420H0Z"/></svg>
+  <svg class="home" viewBox="0 0 220 200" aria-hidden="true"><path fill="#1a2b72" d="M150 22h22v50h-22z"/><path fill="#fbf6ea" d="M30 90h160v110H30z"/><path fill="#ffc83d" d="M8 100L110 14l102 86z"/><path fill="#1a2b72" d="M122 128h40v72h-40z"/><path class="lamp" d="M54 122h42v40H54z"/><path fill="none" stroke="#fbf6ea" stroke-width="4" d="M75 122v40M54 142h42"/></svg>
+</section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1f2c50">
+<title>Fettle: no loose ends</title>
+<link rel="preload" href="../shared/fonts/leckerli-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Leckerli;src:url(../shared/fonts/leckerli-one-latin-400-normal.woff2);font-display:block}
+@font-face{font-family:Asap;src:url(../shared/fonts/asap-condensed-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Asap;src:url(../shared/fonts/asap-condensed-latin-700-normal.woff2);font-weight:700}
+:root{--wool:#bf3a1f;--cream:#f6e7c8;--navy:#1f2c50;--gold:#f0b429;--side:clamp(18px,4.4vw,72px)}
+*{box-sizing:border-box}html{background:var(--wool);-webkit-text-size-adjust:100%}
+body{margin:0;position:relative;overflow-x:hidden;font:500 19px/1.32 Asap,"Arial Narrow",sans-serif;color:var(--navy)}
+#cloth{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.label{background:var(--cream)}.gl .label{background:none}
+.skip{position:absolute;left:12px;top:-80px;z-index:9;background:#fff;padding:12px 18px}.skip:focus{top:8px}
+header{display:flex;align-items:center;gap:4px 30px;min-height:56px;padding:4px var(--side);color:var(--cream)}html:not(.gl) :is(header,.foot){background:var(--navy)}html:not(.gl) .tapes button{background:var(--cream)}
+header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}header a:hover{text-decoration:underline}
+.brand{font:400 32px/1 Leckerli;margin-right:auto}
+.front{min-height:calc(max(100svh,700px) - 56px);display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto;padding-bottom:20px}
+.band{grid-area:1/1/2/3;margin-top:clamp(20px,4vh,44px);padding:clamp(18px,3.4vh,34px) var(--side) clamp(20px,3.6vh,38px);background:var(--cream);border:solid var(--navy);border-width:10px 0}.gl .band{background:none;border-color:transparent}
+h1{font:400 clamp(78px,min(13vw,20.5vh),220px)/.93 Leckerli,cursive;letter-spacing:-.01em;width:max-content}h1 br{display:block}
+.gl [data-sewn]{color:transparent}.gl [data-sewn]::selection{background:#fff5;color:transparent}
+.pic{grid-area:1/2/3/3;margin:clamp(26px,5vh,60px) calc(var(--side)*.6) 6px 0;min-height:340px;position:relative}.pic canvas{position:absolute;inset:0;width:100%;height:100%}
+.say{grid-area:2/1/3/2;align-self:center;margin:18px 0 18px var(--side);padding:18px 26px 20px 30px;max-width:33em;font-size:21px}.say p+p{margin-top:8px;font-size:18px}
+.tapes{grid-area:3/1/4/3;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;padding:0 var(--side)}
+/* Links to the desk stop where the picture above it is in view too */
+#desk{scroll-margin-top:calc(100svh - 192px)}#desk:focus{outline:0;box-shadow:none}
+.tapes button{display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;min-height:100px;padding:15px 6px 10px 36px}
+.tapes b{font:400 clamp(16.2px,1.2vw,24px)/1.2 Leckerli;color:#b52d12;margin-bottom:4px;white-space:nowrap}.tapes span{font-size:clamp(16px,1.18vw,20px);line-height:1.16;text-wrap:balance}
+.tapes button:hover b{text-decoration:underline;text-decoration-thickness:2px}.tapes [aria-disabled=true]{cursor:default}.tapes [aria-disabled=true] b{color:var(--navy);text-decoration:none!important}
+.foot{grid-area:4/1/5/3;margin:14px var(--side) 0;padding:6px 22px;min-height:58px;display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;color:var(--cream)}
+.foot output{font:400 25px/1.1 Leckerli}.foot small{font-size:16px;margin-left:auto}
+.foot button{min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:2px}.foot button[aria-disabled=true]{opacity:.62;text-decoration:none;cursor:default}
+.foot button:focus-visible,header a:focus-visible{outline-color:#fff;box-shadow:none}
+.how{padding:clamp(90px,15vh,170px) var(--side) clamp(90px,14vh,150px)}
+h2{font:400 clamp(44px,6.9vw,112px)/.98 Leckerli,cursive;color:var(--cream);max-width:13em}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:clamp(40px,8vh,90px)}
+.steps li{display:flex;flex-direction:column;align-items:center;gap:26px}.badge{width:min(100%,210px);aspect-ratio:1;position:relative}.badge canvas{position:absolute;inset:0;width:100%;height:100%}
+.steps .label{padding:16px 22px 18px;width:100%;flex:1}h3{font:400 27px/1.05 Leckerli;color:#b52d12;margin-bottom:5px}
+.kept{margin:44px auto 0;padding:14px 34px;width:max-content;max-width:100%;font-size:21px}
+.end{padding:clamp(90px,16vh,170px) var(--side) 190px;background:var(--navy)}.gl .end{background:none}
+.end .label{margin-top:44px;padding:22px 32px 20px;max-width:35em;font-size:21px}.end nav{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:6px}.end nav a{display:inline-flex;align-items:center;min-height:46px;font-weight:700}
+@media(max-width:1340px){#desk{scroll-margin-top:calc(100svh - 276px)}.tapes{grid-template-columns:repeat(4,minmax(0,1fr))}.tapes button{min-height:72px}.tapes b{font-size:23px}.tapes span{font-size:17px}}
+@media(max-width:860px){
+  .front{grid-template-columns:100%;grid-template-rows:auto auto auto auto auto}.band{grid-area:1/1}.say{grid-area:2/1;margin:16px var(--side) 0;max-width:none;font-size:18px;padding:14px 20px 15px 24px}.say p+p{font-size:17px;margin-top:5px}
+  .pic{grid-area:3/1;margin:8px var(--side) 34px;min-height:0;aspect-ratio:1.22}.tapes{grid-area:4/1;grid-template-columns:1fr 1fr;gap:8px}.tapes button{min-height:62px;padding:9px 8px 8px 34px}.tapes b{font-size:22px;margin-bottom:1px}.tapes span{font-size:16px}
+  #desk{scroll-margin-top:max(100svh - 480px,(100vw - 2*var(--side))/1.22 + 40px)}.foot{grid-area:5/1;margin-top:10px}.foot small{margin:0 0 8px;width:100%}.foot output{width:100%;padding-top:8px}
+  h1{font-size:clamp(60px,21.6vw,190px)}header{gap:0 20px}header a:not(.brand){font-size:17px}
+  .steps{grid-template-columns:1fr;gap:26px}.steps li{flex-direction:row;gap:20px}.badge{width:112px;flex:none}.kept{font-size:19px}
+}
+@media(max-height:520px) and (min-width:600px){
+  .front{min-height:0;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto auto auto}.band{grid-area:1/1/2/3;margin-top:8px;padding-block:8px 12px}h1{font-size:58px}h1 br{display:none}
+  .pic{grid-area:1/2/4/3;margin:0 10px 0 0;aspect-ratio:auto;min-height:0}.say{grid-area:2/1;margin:10px 0 0 var(--side);font-size:16px;padding:9px 16px 10px 20px}.say p+p{display:none}
+  .tapes{grid-area:3/1/4/2;grid-template-columns:1fr 1fr;padding-right:0;margin-top:10px;gap:6px}.tapes button{min-height:46px;padding:5px 6px 4px 38px}.tapes b{font-size:19px;margin:0}.tapes span{font-size:14px;line-height:1.1}.foot{grid-area:4/1/5/3}.foot small{width:auto;margin:0 0 0 auto}.foot output{width:auto;padding:0}
+  #desk{scroll-margin-top:calc(100svh - 210px)}.end{padding:84px var(--side) 96px}.end .label{margin-top:26px}
+}
+@media(max-width:599px){header a:not(.brand,.far){display:none}}
+@media(max-width:360px){header a:not(.brand){font-size:15px}.tapes{gap:6px}.tapes button{padding:8px 3px 6px 36px}.tapes b{font-size:16.5px}.tapes span{font-size:15px}}
+/* The connector page opens into this page, and this page closes into it */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(root),::view-transition-new(root){height:100%;object-fit:cover}}
+</style>
+</head>
+<body>
+<canvas id="cloth" aria-hidden="true"></canvas>
+<a class="skip" href="#desk">Skip to the desk</a>
+<header class="label" data-label="navy"><a class="brand" href="#top">Fettle</a><a href="#desk">The desk</a><a href="#how">How it works</a><a class="far" href="../index.html">All three versions</a></header>
+<main id="top">
+<section class="front" aria-label="Fettle">
+  <div class="band"><h1 data-sewn="navy red">No loose<br> ends.</h1></div>
+  <div class="pic"></div>
+  <div class="say label" data-label="cream pinked"><p>Fettle is the repair desk for small bike shops. It tells every owner what is happening with their bike before they have to ask.</p><p>An owner left wondering is a loose thread. Pull one tight.</p></div>
+  <ul class="tapes" id="desk" tabindex="-1" aria-label="Owners"></ul>
+  <div class="foot label" data-label="navy"><output aria-live="polite"></output><button type="button" data-undo>Undo</button><button type="button" data-reset>Start over</button><button type="button" data-ride hidden>Stop the ride</button><small>Sample desk, kept in this browser. Nothing is sent.</small></div>
+</section>
+<section class="how" id="how">
+  <h2 data-sewn="cream navy">One thread, start to finish.</h2>
+  <ol class="steps" role="list" style="padding:0;list-style:none">
+    <li><div class="badge" data-badge="ticket"></div><div class="label" data-label="cream pinked"><h3>Checked in</h3><p>A bike is checked in at the counter and gets a ticket.</p></div></li>
+    <li><div class="badge" data-badge="quote"></div><div class="label" data-label="cream pinked"><h3>Quoted</h3><p>The quote goes to the owner by text. They approve it by replying.</p></div></li>
+    <li><div class="badge" data-badge="parts"></div><div class="label" data-label="cream pinked"><h3>Waiting on parts</h3><p>Parts on order stay on the ticket.</p></div></li>
+    <li><div class="badge" data-badge="bell"></div><div class="label" data-label="cream pinked"><h3>Ready</h3><p>The owner gets a text when the bike is ready.</p></div></li>
+  </ol>
+  <p class="kept label" data-label="cream pinked">Every message stays on the ticket.</p>
+</section>
+<section class="end" id="end">
+  <h2 data-sewn="gold red">Tie it off.</h2>
+  <div class="label" data-label="cream pinked"><p>Fettle is invite-only while the first shops try it. There is no public price.</p><nav aria-label="Where next"><a href="#desk">Back to the desk</a><a href="../index.html">See all three versions</a></nav></div>
+</section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

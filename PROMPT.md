@@ -37,8 +37,9 @@ Ambition never costs truth, readability, speed or access. If you cut something, 
    seconds that any input skips; a payoff where doing the core event changes the whole picture;
    movement that carries one section into the next; copy rewritten in its own voice; real HTML
    text; full keyboard use; and a calm version for reduced motion or no WebGL.
-5. Build the connector page: three equal panels with a real picture of each version, its name
-   in its own typeface, one sentence, and links. Link back to it from each version.
+5. Build the connector page: three equal panels with a real picture of each version, a few silent
+   seconds of its payoff that play when I point at it, its name in its own typeface, one
+   sentence, and links. Link back to it from each version.
 6. Your first working build is the draft. Look at it: screenshots at 1440x900, 820x1180, 390x844
    and 844x390, and frames of each opening. Fix what is broken, including undo in the middle of a
    movement, focus after an item disappears, and buttons whose labels change length. Then name
