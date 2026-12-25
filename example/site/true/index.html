@@ -7,7 +7,7 @@
 <link rel="preload" href="../shared/fonts/mona-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Mona;src:url(../shared/fonts/mona-sans-latin-standard-normal.woff2);font-weight:200 900;font-stretch:75% 125%;font-display:block}
-:root{--ink:#12181a;--red:#b4140c;--side:clamp(18px,4.1vw,72px);--hub:125vh;--m:2200px}@supports(height:1svh){:root{--hub:125svh}}
+:root{--ink:#12181a;--red:#b4140c;--side:max(clamp(18px,4.1vw,72px),env(safe-area-inset-left),env(safe-area-inset-right));--hub:125vh;--m:2200px}@supports(height:1svh){:root{--hub:125svh}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:#d9dbd4}
 body{margin:0;position:relative;overflow-x:hidden;overflow-x:clip;color:var(--ink);font:500 20px/1.42 Mona,system-ui,sans-serif;
   /* Plaster: noise, lit from the upper right like everything else */
@@ -21,7 +21,7 @@ header{display:flex;align-items:center;gap:0 28px;height:64px;font-size:17px;fon
 header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}header a:hover{text-decoration:underline}.brand{font-weight:800;font-stretch:125%;font-size:27px;letter-spacing:-.03em;margin-right:10px}
 h1,h2{font-weight:800;font-stretch:125%;letter-spacing:-.038em;line-height:.93}
 h1{font-size:min(8.75vw,13.9vh);margin-left:-.045em}h1 i{display:inline-block;font-style:normal;will-change:transform}h1 s{text-decoration:none;white-space:nowrap}h1 s,h1 b{display:block;font-weight:inherit}
-.front{position:relative;min-height:max(100vh,640px);min-height:max(100svh,640px);padding:0 var(--side);display:flex;flex-direction:column}
+.front{position:relative;min-height:max(100vh,640px);min-height:max(100svh,640px);padding:env(safe-area-inset-top) var(--side) 0;display:flex;flex-direction:column}
 .words{display:flex;flex-direction:column;justify-content:center;flex:1;max-width:46vw;padding-bottom:3vh}
 .lede{margin-top:1.35em;max-width:min(27em,37vw);font-size:clamp(17px,1.4vw,22px)}.hint{margin-top:.7em;max-width:min(27em,37vw);font-size:clamp(17px,1.4vw,22px);font-weight:700}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:52px;padding-bottom:18px;max-width:52vw}.foot output{font-weight:800;font-size:22px;line-height:1.25;flex:1 0 100%;min-height:58px}.foot output span{display:block;font-weight:500;font-size:17px}
@@ -42,7 +42,7 @@ h3{font-weight:800;font-stretch:125%;letter-spacing:-.034em;line-height:.95;font
 .end{position:relative;min-height:112vh;min-height:112svh;padding:0 var(--side) 0 56vw;display:flex;flex-direction:column;justify-content:center}.end h2{font-size:clamp(40px,min(5.1vw,10vh),98px)}.end p{margin-top:1.3em;max-width:25em}.end nav{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:14px}.end nav a{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
 @media(min-width:1000px){h1 s{display:inline}h1 s::after{content:"\A";white-space:pre}h1 s:last-child::after{content:none}}
 @media(max-width:999px){
-  body{font-size:18px}.front{padding-top:0}header .far{margin-left:auto}.words{flex:none;max-width:none;padding:0;margin-top:auto}h1{font-size:min(11.3vw,110px)}h1 s{display:inline}.lede{margin-top:.8em;max-width:34em}.hint{margin-top:.35em;max-width:27em}.foot{max-width:none;margin-top:12px}
+  body{font-size:18px}header .far{margin-left:auto}.words{flex:none;max-width:none;padding:0;margin-top:auto}h1{font-size:min(11.3vw,110px)}h1 s{display:inline}.lede{margin-top:.8em;max-width:34em}.hint{margin-top:.35em;max-width:27em}.foot{max-width:none;margin-top:12px}
   .gauge .pin,.spoke li,.end{justify-content:flex-end}.gauge .pin{padding-bottom:6vh}.foot{position:relative;z-index:5}.gauge h2,.gauge p{max-width:none}.gauge p{margin-top:.8em}.gauge h2,.end h2{font-size:min(10.4vw,88px)}
   .spoke h2{top:62vh;top:62svh;margin-top:12vh}.spoke li{width:auto;right:var(--side);translate:0 0;margin-top:19vh}.spoke p{max-width:20em}.end{min-height:100vh;min-height:100svh;padding:0 var(--side) 9vh}.end p{margin-top:.8em}
 }

@@ -9,7 +9,7 @@
 @font-face{font-family:Leckerli;src:url(../shared/fonts/leckerli-one-latin-400-normal.woff2);font-display:block}
 @font-face{font-family:Asap;src:url(../shared/fonts/asap-condensed-latin-500-normal.woff2);font-weight:500}
 @font-face{font-family:Asap;src:url(../shared/fonts/asap-condensed-latin-700-normal.woff2);font-weight:700}
-:root{--wool:#bf3a1f;--cream:#f6e7c8;--navy:#1f2c50;--gold:#f0b429;--side:clamp(18px,4.4vw,72px)}
+:root{--wool:#bf3a1f;--cream:#f6e7c8;--navy:#1f2c50;--gold:#f0b429;--side:max(clamp(18px,4.4vw,72px),env(safe-area-inset-left),env(safe-area-inset-right))}
 *{box-sizing:border-box}html{background:var(--wool);-webkit-text-size-adjust:100%}
 body{margin:0;position:relative;overflow-x:hidden;font:500 19px/1.32 Asap,"Arial Narrow",sans-serif;color:var(--navy)}
 #cloth{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none}
@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:3px solid var(--navy);outline-offset:3px;box-shadow:0 0 0 3px #fff}
 .label{background:var(--cream)}.gl .label{background:none}
 .skip{position:absolute;left:12px;top:-80px;z-index:9;background:#fff;padding:12px 18px}.skip:focus{top:8px}
-header{display:flex;align-items:center;gap:4px 30px;min-height:56px;padding:4px var(--side);color:var(--cream)}html:not(.gl) :is(header,.foot){background:var(--navy)}html:not(.gl) .tapes button{background:var(--cream)}
+header{display:flex;align-items:center;gap:4px 30px;min-height:56px;padding:calc(4px + env(safe-area-inset-top)) var(--side) 4px;color:var(--cream)}html:not(.gl) :is(header,.foot){background:var(--navy)}html:not(.gl) .tapes button{background:var(--cream)}
 header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}header a:hover{text-decoration:underline}
 .brand{font:400 32px/1 Leckerli;margin-right:auto}
 .front{min-height:calc(max(100svh,700px) - 56px);display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto;padding-bottom:20px}
@@ -55,8 +55,8 @@ h2{font:400 clamp(44px,6.9vw,112px)/.98 Leckerli,cursive;color:var(--cream);max-
 }
 @media(max-height:520px) and (min-width:600px){
   .front{min-height:0;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto auto auto}.band{grid-area:1/1/2/3;margin-top:8px;padding-block:8px 12px}h1{font-size:58px}h1 br{display:none}
-  .pic{grid-area:1/2/4/3;margin:0 10px 0 0;aspect-ratio:auto;min-height:0}.say{grid-area:2/1;margin:10px 0 0 var(--side);font-size:16px;padding:9px 16px 10px 20px}.say p+p{display:none}
-  .tapes{grid-area:3/1/4/2;grid-template-columns:1fr 1fr;padding-right:0;margin-top:10px;gap:6px}.tapes button{min-height:46px;padding:5px 6px 4px 38px}.tapes b{font-size:19px;margin:0}.tapes span{font-size:14px;line-height:1.1}.foot{grid-area:4/1/5/3}.foot small{width:auto;margin:0 0 0 auto}.foot output{width:auto;padding:0}
+  .pic{grid-area:1/2/4/3;margin:0 max(10px,env(safe-area-inset-right)) 0 0;aspect-ratio:auto;min-height:0}.say{grid-area:2/1;margin:10px 0 0 var(--side);font-size:16px;padding:9px 16px 10px 20px}.say p+p{display:none}
+  .tapes{grid-area:3/1/4/2;grid-template-columns:1fr 1fr;padding-right:0;margin-top:10px;gap:6px}.tapes button{min-height:46px;padding:5px 10px 4px 38px}.tapes b{font-size:19px;margin:0}.tapes span{font-size:13.4px;line-height:1.1}.foot{grid-area:4/1/5/3}.foot small{width:auto;margin:0 0 0 auto}.foot output{width:auto;padding:0}
   #desk{scroll-margin-top:calc(100svh - 210px)}.end{padding:84px var(--side) 96px}.end .label{margin-top:26px}
 }
 @media(max-width:599px){header a:not(.brand,.far){display:none}}

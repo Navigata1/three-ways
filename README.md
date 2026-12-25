@@ -71,7 +71,7 @@ wondering, then scroll.
 | [`references/`](references) | finding three ideas, building, critique, model showcase |
 | `scripts/chooser.mjs` | turns `three.json` into the connector page |
 | `scripts/film.mjs` | records a version as an MP4 or a picture, frame by frame (needs Playwright and ffmpeg) |
-| `scripts/check.mjs` | films each opening, tries four window sizes, lists measurable problems (needs Playwright) |
+| `scripts/check.mjs` | films each opening, tries four window sizes and a phone's notch, lists measurable problems (needs Playwright) |
 | [`example/`](example) | the invented product, its brief and its three versions |
 
 ## Tests

@@ -52,7 +52,7 @@ function layout() {
   W = root.clientWidth; V = calm ? innerHeight : $(".gauge .pin").clientHeight; H = stage && !calm ? Math.max(1, canvas.clientHeight) : V; const top = (s) => $(s).getBoundingClientRect().top + scrollY, low = V <= 520 && W < 1000, wide = W >= 1000 || low, slim = W < 700 && !low
   const M = Math.round(clamp(V * (wide ? 2.7 : 2.3), 1500, 3000)); root.style.setProperty("--m", `${M}px`)
   const A = wide ? { R: Math.min(low ? W * .2 : Math.max(W * .265, 287), V * (low ? .42 : .425)), x: W * (low ? .8 : .705), y: V * (low ? .56 : .535) } : { R: slim ? Math.min(W * .37, V * .19) : Math.min(W * .4, V * .27), x: W * (slim ? W < 350 ? .515 : .575 : .56), y: 0 }
-  if (!wide) { A.y = A.R * 1.12 + (slim ? 40 : 44); const room = A.y + A.R * 1.14; $(".words").style.marginTop = `${Math.round(room - 54)}px` } else $(".words").style.marginTop = ""
+  if (!wide) { A.y = A.R * 1.12 + (slim ? 40 : 44); $(".words").style.marginTop = `${Math.round(A.y + A.R * 1.14 - 54)}px`; A.y += top("header") /* the header starts lower under a phone's notch */ } else $(".words").style.marginTop = ""
   hung = Boolean(stage) && A.R >= 262; root.classList.toggle("hung", hung); if (!hung) for (const { button } of buttons) button.style.cssText = ""
   const hub = top(".spoke") + V * 1.25, l = LACE[OWNER[STORY]], off = l.a.x * cos(lock) - l.a.y * sin(lock), yaw = .3, line = W * (wide ? .58 : .5), size = Math.min(470, W * (wide ? .4 : .86)) / (TAG.w * M)
   const B = wide ? { R: V * .64, x: W * .65, y: V * .5 } : { R: V * (slim ? .34 : .36), x: W * .44, y: V * .19 }, D = wide ? { R: Math.min(W * (low ? .19 : .24), V * .42), x: W * .305, y: V * .53 } : { R: Math.min(W * .4, V * .26), x: W * .52, y: V * .315 }
@@ -62,7 +62,7 @@ function layout() {
   const a = { ease: read, yaw: .5, sun: [3.6, 3, 5], deep: .9, dim: .5, pane: [-.2, 1.4, .2, .8], tags: 1, warm: 0, true: 0, ...A }, b = { ease: read, yaw: 1.42, sun: [3.1, 3.2, 4.8], deep: 1, dim: .5, pane: [-.2, 1.4, .1, .9], tags: 0, warm: .1, true: 0, ...B }
   const c = { ease: [.34, .54, 1, 1], yaw, sun: [2, 3.6, 5], deep: .6, dim: 0, pane: [-.2, 1.4, 0, 1], tags: 0, warm: .25, true: 0, R: M, x: line - off * M * cos(yaw) - .02 * M, hub }, d = { ease: wide ? [.5, .62, 1, .5] : [0, 1, 1, 1], yaw: -.5, sun: [-3.9, 2.5, 4.8], deep: .9, dim: .5, pane: [-.4, 1.2, .16, .84], tags: 0, warm: 1, true: 1, ...D }
   const g = top(".gauge"), s = top(".spoke"), e = top(".end"), rim = hub + M * .92 - V * .55, full = root.scrollHeight - H, late = wide ? 0 : g - V * .1
-  keys = [[0, a, HOME], [late ? g + V * .3 : Math.min(g, V) - V * .12, b, HOME - TAU * .3], [s - V * .3, b, HOME - TAU * 1.55], [s + V * .62, c, lock], [rim, c, lock], [Math.min(e, full) - V * (wide ? .25 : .06), d, lock - TAU * .5], [Math.max(e, full) + V, d, lock - TAU * 1.1]]
+  keys = [[0, a, HOME], [late ? g + V * .1 : Math.min(g, V) - V * .12, b, HOME - TAU * .3], [s - V * .3, b, HOME - TAU * 1.55], [s + V * .62, c, lock], [rim, c, lock], [Math.min(e, full) - V * (wide ? .25 : .06), d, lock - TAU * .5], [Math.max(e, full) + V, d, lock - TAU * 1.1]]
   Object.assign(keys, { hub, M, line, size, wide, a, late, go: s - V * 1.14, look: low ? .24 : .46 })
   if (stage && !calm) stage.size(W, H, Math.min(devicePixelRatio || 1, W * H > 2.2e6 ? 1.5 : 2)); if (stage) printTags()
 }

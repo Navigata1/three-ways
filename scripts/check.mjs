@@ -2,7 +2,7 @@
 /**
  * Looks at running pages the way a visitor would and reports what is measurably wrong.
  *   node check.mjs http://localhost:4173 --pages /,/one/,/two/,/three/ [--out shots] [--skip-film]
- * For each page: four window sizes, the opening filmed frame by frame, reduced motion, no WebGL.
+ * For each page: four window sizes, a notch, the opening filmed frame by frame, reduced motion, no WebGL.
  * Exits 1 when it finds a problem. Needs Playwright, from this project or installed globally.
  */
 import { execSync } from "node:child_process"
@@ -45,6 +45,16 @@ function measure(touch) {
   return found
 }
 
+/** Runs in the page, held sideways on a phone with a notch: words closer to the edge than the notch is deep. */
+function covered(deep) {
+  const found = new Set(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), range = document.createRange()
+  while (walk.nextNode()) {
+    const el = walk.currentNode.parentElement; if (!walk.currentNode.data.trim() || el.closest("[aria-hidden=true],[inert]") || !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue
+    range.selectNodeContents(walk.currentNode); if ([...range.getClientRects()].some((r) => r.width > 1 && r.bottom + scrollY > 0 && r.right > 0 && r.left < innerWidth && (r.left < deep || r.right > innerWidth - deep))) found.add(`words under a phone's notch: "${el.textContent.trim().replace(/\s+/g, " ").slice(0, 40)}"`)
+  }
+  return [...found].slice(0, 5)
+}
+
 const { chromium } = playwright(), browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] })
 mkdirSync(out, { recursive: true })
 const slug = (p) => p.replace(/^\/|\/$/g, "").replace(/\W+/g, "-") || "home", links = new Set()
@@ -70,6 +80,11 @@ async function visit(path, size, filmed) {
   const tall = await page.evaluate(() => document.documentElement.scrollHeight), step = size[2] * .9
   for (let y = step, i = 1; y < tall - size[2] * .1 && i < 12; y += step, i++) { await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(700); await shot(page, `${key}-down-${i}.jpg`) }
   for (const f of await page.evaluate(measure, size[0].startsWith("phone"))) say(path, size[0], f)
+  // Only a page that asks for the whole screen reaches under the notch. The browser then keeps the rest clear.
+  if (size[0] === "phone-sideways" && await page.evaluate(() => /viewport-fit=cover/.test(document.querySelector("meta[name=viewport]")?.content))) try {
+    await (await ctx.newCDPSession(page)).send("Emulation.setSafeAreaInsetsOverride", { insets: { top: 0, left: 59, right: 59, bottom: 21 } }); await page.waitForTimeout(300)
+    for (const f of await page.evaluate(covered, 55)) say(path, size[0], f)
+  } catch { /* an older browser cannot pretend to have a notch */ }
   if (size[0] === "desktop") for (const h of await page.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => a.href))) if (h.startsWith(new URL(base).origin)) links.add(h.split("#")[0])
   await ctx.close()
 }

@@ -50,6 +50,8 @@
 - Every action works by keyboard, with a visible focus ring. Dragging always has a button or
   menu that does the same thing.
 - Tap targets at least 44 px, no text under 12 px, no sideways scrolling at 320 px.
+- With `viewport-fit=cover`, pad the sides and the top by `env(safe-area-inset-*)`, or a phone's
+  notch covers the words.
 - `prefers-reduced-motion`: the finished picture, no travel, same information.
 - No WebGL: a still background, and any wording that mentions dragging or colors changes too.
 - Color never carries a meaning alone; the words say it as well.
